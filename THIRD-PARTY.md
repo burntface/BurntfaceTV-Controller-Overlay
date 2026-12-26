@@ -1,6 +1,6 @@
 # Component notices
 
-ApexPad is an independent overlay. No affiliation with Valve or any racing team is implied. The application uses original artwork. No Valve photographs, Steam client imagery, footage or game data ship with the application.
+BurntfaceTV Controller Overlay V.1 is an independent overlay. No affiliation with Valve or any racing team is implied. This release uses renders derived from the supplied Steam Controller and puck design files. CAD rights remain with their owners. No Valve photographs, Steam client imagery, footage or game data ship with the application.
 
 - HID input uses the hidapi Python package 0.16.0. See HID-LICENSE.txt for the BSD terms. Native HIDAPI source and notices are at https://github.com/libusb/hidapi and https://github.com/trezor/cython-hidapi .
 - Python 3.13 is redistributed with the license in notices/Python.txt.

@@ -1,4 +1,4 @@
-"""ApexPad • Qt 6 transparent desktop and OBS overlay."""
+"""BurntfaceTV Controller Overlay V.1 • Qt 6 transparent desktop and OBS overlay."""
 import sys,math,time,os
 from collections import deque
 from pathlib import Path
@@ -9,7 +9,8 @@ from PySide6.QtWidgets import QApplication,QWidget,QMenu,QMessageBox
 from triton import Reader,BITS
 from math import sin,cos,pi
 ROOT=Path(__file__).resolve().parent
-NAME='ApexPad'
+CUSTOM=True
+NAME='BurntfaceTV Controller Overlay V.1'
 R=QRectF;P=QPointF
 off=(0,(0,0),(0,0,0,0),(0,)*6,(0,)*6)
 def clamp(v,a=0,b=1):return max(a,min(b,v))
@@ -47,24 +48,25 @@ class Overlay(QWidget):
     def __init__(self,offline=False):
         super().__init__()
         self.setWindowTitle(NAME)
-        self.setWindowIcon(QIcon(str(ROOT/'ApexPad.ico')))
+        self.setWindowIcon(QIcon(str(ROOT/'Controller.ico')))
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setWindowFlags(Qt.FramelessWindowHint|Qt.WindowStaysOnTopHint|Qt.Tool)
-        self.config=QSettings('ApexPad','standard')
+        self.config=QSettings('BurntfaceTV','Controller Overlay')
         self.demo=False;self.motion=True;self.sensor=False;self.studio=False;self.back=None;self.start=time.monotonic()
         self.a=[0.]*30;self.j=[0.]*4;self.tr=[0.,0.]
         self.paths=[deque(maxlen=13),deque(maxlen=13)]
         self.imu=[0.]*6;self.raw=off;self.link=None;self.t=0
         self.reader=None if offline else Reader()
+        self.puck=QPixmap(str(ROOT/"art"/"puck.png"))
         self.body=QPixmap(str(ROOT/'art'/'chassis.png'))
         self.caps=QPixmap(str(ROOT/'art'/'switches.png'))
         self.triggers=QPixmap(str(ROOT/'art'/'hinge.png'))
         self.tilt=QPixmap(str(ROOT/'art'/'tilt.png'))
         self.car=QPixmap(str(ROOT/'art'/'formula.png'))
-        if any(a.isNull() for a in (self.body,self.caps,self.triggers,self.tilt,self.car)):raise FileNotFoundError('Missing art assets')
+        if any(a.isNull() for a in (self.puck,self.body,self.caps,self.triggers,self.tilt,self.car)):raise FileNotFoundError('Missing art assets')
         self.last=time.monotonic();self.drag=None
-        self.color='#48abff'
-        self.touch='#76ffdb'
+        self.color='#ff204b' if CUSTOM else '#48abff'
+        self.touch='#67ecff' if CUSTOM else '#76ffdb'
         self.scaleTo(720 if offline else int(self.config.value('width',720)))
         self.move(45,75)
         if not offline:
@@ -155,13 +157,10 @@ class Overlay(QWidget):
         self.glow(228,40,10,led,strength);self.circ(228,40,1.65,'#efffff')
         p.save();p.translate(228,-18)
         if self.link=='puck':
-            self.box(0,-15,3,12,1,'#272b31');self.box(0,-9,9,9,2,'#24282d','#77808a',.55)
-            g=QLinearGradient(0,-9,0,8);g.setColorAt(0,QColor('#646c76'));g.setColorAt(.3,QColor('#303641'));g.setColorAt(1,QColor('#0b0c10'))
-            self.box(0,0,36,18,6,g,'#919ba9',.55)
-            self.box(0,0,21,7,3,'#0a0c0f')
-            for i in (-5,0,5):self.circ(i,0,1,'#f4c479')
+            self.box(0,-20,3,15,1,'#272b31');self.box(0,-14,9,10,2,'#24282d','#77808a',.55)
+            p.drawPixmap(R(-24,-14.15,48,28.3),self.puck,R(self.puck.rect()))
             for k in range(3):
-                radius=11+4*k;v=.18+.82*(.5+.5*math.cos(t*4-k*1.6))**2
+                radius=14+4*k;v=.18+.82*(.5+.5*math.cos(t*4-k*1.6))**2
                 self.line([(radius*sin(i/20),radius*cos(i/20)) for i in range(-12,13)],rgb(led,v),1.55)
         elif self.link=='usb':
             self.box(0,-4,6,58,2,'#171b21','#66737e',.8);self.box(0,22,20,20,3,'#242932','#a4adb6',.7)
@@ -177,7 +176,7 @@ class Overlay(QWidget):
         x=xx(91)
         self.glow(x,-7,26,c,v*.50)
         frame=round(v*15)
-        p.drawPixmap(R(x-44,-44+v,88,66),self.triggers,R((frame%4)*264,(frame//4+i*4)*198,264,198))
+        p.drawPixmap(R(x-44,-44+v,88,68),self.triggers,R((frame%4)*264,(frame//4+i*4)*270,264,270))
         p.save();p.translate(x,-24+9.6*v);p.rotate(-8*sg)
         self.box(0,0,36,1.2,.6,rgb('#0b0e14',.55))
         if v>.01:self.box((v-1)*18*sg,0,v*36,1.75,.85,c if click<.3 else '#ffffff')
@@ -185,8 +184,8 @@ class Overlay(QWidget):
         p.save();p.translate(x+sg*10,-13.5+5*v);p.rotate(-4*sg);p.scale(1,1-v*.15)
         self.etched(0,0,('L','R')[i]+'2',8,click)
         p.restore()
-        self.sprite(xx(92),9,80,36,xx(92),9+2.4*bump,1-.04*bump,1-.12*bump)
-        p.save();p.translate(xx(92),10+2*bump);p.rotate(-9*sg)
+        self.sprite(xx(93),22,80,42,xx(93),22+2.4*bump,1-.04*bump,1-.12*bump)
+        p.save();p.translate(xx(92),12+2*bump);p.rotate(-9*sg)
         self.box(0,0,63,10,5,rgb(c,bump*.68));self.glow(0,0,20,c,bump)
         self.etched(sg*10,-1,('L','R')[i]+'1',8,bump)
         p.restore()
@@ -205,22 +204,22 @@ class Overlay(QWidget):
             self.txt(0,0,('L','R')[i]+str(4+k),9,rgb('#f3f6fa',.25+.72*b))
             p.restore()
         # Stick cap travel, capacitive rim and push switch
-        x,y=xx(162),109
+        x,y=xx(162.45),108.68
         down=a[5 if i else 15];finger=a[20 if i else 24]
         dx=self.j[2*i]*11.2;dy=-self.j[2*i+1]*11.2
         self.glow(x,y,40,c,down)
         self.circ(x+dx*.6,y+dy*.6,17,'#101217')
         magnitude=math.hypot(dx,dy)
         if magnitude<1.65:
-            self.sprite(x,y,46,46,x+dx,y+dy,1-.11*down,1-.11*down)
+            self.sprite(x,y,51,51,x+dx,y+dy,1-.11*down,1-.11*down)
         else:
             tile=(round(math.atan2(dy,dx)*8/pi)%16)+(16 if magnitude>7.6 else 0)
             half=28*(1-.11*down)
             p.drawPixmap(R(x+dx-half,y+dy-half,2*half,2*half),self.tilt,R(tile%8*168,tile//8*168,168,168))
-        self.circ(x+dx,y+dy,20.6-2*down,None,rgb(touch,.9*finger),1.45)
+        self.circ(x+dx,y+dy,23-2*down,None,rgb(touch,.9*finger),1.45)
         self.circ(x+dx,y+dy,16-2*down,rgb(c,.57*down))
         # Pad contact is shown in the tilted surface coordinate system.
-        x=xx(141);p.save();p.translate(x,194);p.rotate(sg*10)
+        x=xx(141.7);p.save();p.translate(x,194);p.rotate(sg*10)
         pad=a[21 if i else 25];push=a[22 if i else 26]
         self.box(0,0,92,92,14,rgb(c,.31*push),rgb(c if push>.2 else touch,max(pad*.66,push)),1.8)
         path=QPainterPath();path.addRoundedRect(R(-46,-46,92,92),14,14);p.setClipPath(path)
@@ -233,19 +232,35 @@ class Overlay(QWidget):
             self.circ(u,w,radius,None,rgb(touch,pad),1.3)
             self.circ(u,w,3.4,rgb('#ffffff',pad))
         p.restore()
+        if CUSTOM:
+            # Painted racing stripes wrapping the lower handle
+            p.save();p.translate(xx(58),277);p.scale(sg,1)
+            for x,w,y,col in [(-20,5,19,'#d6d8dc'),(-11,11,25,'#d71235'),(4,3,22,'#f83c58')]:
+                self.polygon([(x-10,y),(x-10+w,y),(x+12,-19),(x+12-w,-19)],col)
+            p.restore()
     def buttons(self):
         p=self.p;a=self.a;c=self.color
-        for i,(x,y) in enumerate([(367,102),(393,76),(341,76),(367,50),(228,76)]):
+        for i,(x,y) in enumerate([(367.65,102.26),(393.9,75.9),(341.4,75.9),(367.65,49.7),(228,76)]):
             v=a[i if i<4 else 16]
             self.glow(x,y,21,c,v)
-            self.sprite(x,y,28,28,x,y+1.6*v,1-.12*v,1-.12*v)
+            self.sprite(x,y,30,30,x,y+1.6*v,1-.12*v,1-.12*v)
             self.circ(x,y+1.6*v,12.5-v,rgb(c,.77*v),rgb(c,v),1)
             if i!=4:self.txt(x,y+1.55*v,'ABXY'[i],15 if v<.55 else 14,'#e2e4e9')
+            elif CUSTOM:
+                # Center button motif, from the supplied front-view reference.
+                p.save();p.translate(x,y+v)
+                icon='#d6dadf'
+                self.line([(-11,1),(-4,4),(4,-4)],icon,2.7)
+                self.circ(-4,4,3.3,'#73767d',icon,1.1)
+                self.line([(-10,1),(-4,4)],icon,2.5)
+                self.circ(4,-4,4.5,'#575a62',icon,1.4)
+                self.circ(4,-4,2.9,None,icon,.7)
+                p.restore()
             else:
                 self.line([(221,80+v),(228,70+v),(235,80+v)],'#eff4fa',2)
                 self.line([(226,80+v),(228,77+v),(230,80+v)],'#eff4fa',1.7)
-        for i,(x,y,b) in enumerate([(147,44,14),(309,44,6),(228,194,4)]):
-            v=a[b];w=28 if i<2 else 36
+        for i,(x,y,b) in enumerate([(147.3,43.3,14),(308.7,43.3,6),(228,195.6,4)]):
+            v=a[b];w=28 if i<2 else 39
             self.sprite(x,y,w+2,18,x,y+v,1-.08*v,1-.13*v)
             self.box(x,y+v,w-1,11,5,rgb(c,v*.82))
             if i==0:
@@ -259,6 +274,9 @@ class Overlay(QWidget):
         for i,(x,y) in enumerate([(0,1),(1,0),(-1,0),(0,-1)]):
             v=a[i+10];self.glow(88+x*20,76+y*20,15,c,v)
             self.line([(88+18*x+4*y,76+18*y+4*x),(88+22*x,76+22*y),(88+18*x-4*y,76+18*y-4*x)],rgb('#f4f6ff',.25+.75*v),1.4)
+        if CUSTOM:
+            self.txt(228,154,NAME.split('TV')[0].upper(),10,'#ecedf2',True)
+            self.txt(228,164,'MOTORSPORT',7,'#ff3653',True)
     def formula(self):
         p=self.p;ax,ay,az,gx,gy,gz=self.imu
         # Body bank, steering, nose height and lateral slip are animated separately.

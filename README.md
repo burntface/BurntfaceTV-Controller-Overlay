@@ -1,23 +1,17 @@
-# ApexPad
+# BurntfaceTV Controller Overlay V.1
 
 A transparent Windows overlay for the current Steam Controller with twin thumbsticks and square trackpads. The controls follow the hardware, including while another application has focus. No game plugin or browser server is needed.
 
-[Download for Windows x64](https://github.com/burntface/ApexPad/releases/latest/download/ApexPad-Windows-x64.zip) · [All downloads and checksums](https://github.com/burntface/ApexPad/releases/latest)
+![BurntfaceTV Controller Overlay V.1 preview](preview.png)
 
-![Generic overlay](preview.png)
+[Download Windows x64](https://github.com/burntface/BurntfaceTV-Controller-Overlay/releases/latest/download/BurntfaceTV-Controller-Overlay-V1-Windows-x64.zip)
 
-## BurntFaceTV CAD edition
-
-The optional [CAD edition](https://github.com/burntface/ApexPad/releases/latest/download/ApexPad-CAD-NC-Windows-x64.zip) uses Valve's controller and puck surfaces. **Noncommercial use only.** See [artwork credits and license](CAD-ART.md). Trigger travel uses estimated pivots. Both previews use simulated inputs.
-
-![CAD edition](cad.png)
-
-The generic edition uses independently modeled artwork. For a source build, clone this repository or extract ApexPad-GitHub-Source.zip and open the ApexPad folder before following the build steps below.
+**Noncommercial use only.** Controller and puck artwork adapted from [Valve Steam Hardware](https://gitlab.steamos.cloud/SteamHardware/SteamController) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [credits and changes](CAD-ART.md). Preview uses simulated input. Trigger pivots are estimated.
 
 ## Run the portable release
 
-1. Extract the Windows x64 ZIP to a folder. Keep ApexPad.exe and _internal together.
-2. Connect the controller and start ApexPad.exe. Run one copy. The build is unsigned.
+1. Extract the Windows x64 ZIP to a folder. Keep BurntfaceTV Controller Overlay V.1.exe and _internal together.
+2. Connect the controller and start BurntfaceTV Controller Overlay V.1.exe. Run one copy. The build is unsigned.
 3. Drag the body to reposition. Right-click to change size, choose a background, check inputs or run the labeled animation demo. Close from the menu or press Esc while focused.
 
 The release uses a directory so its Qt libraries can be replaced without rebuilding. The overlay stores only a local window size preference. No account, analytics or cloud connection is required.
@@ -38,7 +32,7 @@ Enable **Show motion check** to see the sensor bars while turning the controller
 
 ## OBS
 
-Right-click and choose OBS window + green. Add Window Capture for ApexPad and enable client-area capture. Add a green chroma key and check the soft edges in preview. The capture window should stay open and unminimized. Choose Desktop overlay to return to transparent mode. A game-only capture can omit other windows.
+Right-click and choose OBS window + green. Add Window Capture for BurntfaceTV Controller Overlay V.1 and enable client-area capture. Add a green chroma key and check the soft edges in preview. The capture window should stay open and unminimized. Choose Desktop overlay to return to transparent mode. A game-only capture can omit other windows.
 
 ## Build on Windows
 
@@ -51,12 +45,15 @@ Use x64 CPython 3.13 and a fresh virtual environment. From this directory run
     .venv\Scripts\python.exe overlay.py
     .venv\Scripts\python.exe build.py
 
-The portable directory is build/release/ApexPad. Run overlay.py with --demo for synthetic input. The Blender artwork is already baked. For an optional rebuild use Blender 5.3 in the project folder with these commands, which regenerate the model and textures.
+The portable directory is build/release/BurntfaceTV Controller Overlay V.1. Run overlay.py with --demo for synthetic input. The Blender artwork is already baked. For an optional rebuild use Blender 5.3 in the project folder with these commands, which regenerate the model and textures.
 
+    python -m pip install cadquery-ocp-novtk==8.0.1.1.0
+    python bake.py
     blender -b --factory-startup -P sculpt.py
-    blender -b ApexPad.blend -P bake.py
+
+Keep SC_solid_stp_20260429.stp and SC_puck_solid_stp_20260429.stp in Downloads. Only load the local pickle caches you generated yourself. Face indices depend on these specific models and importer version. The Blender scene includes hidden complete reference meshes. Frame 1 shows the supplied orientation. Frames 15 through 30 show the display travel. See CAD-ART.md for the artwork terms.
+
 
 The report reader supports one active pad at a time. The wireless puck is the physically tested connection. Wired USB and Bluetooth selection are protocol-based and still need hardware verification. The older 2015 Steam Controller, Steam Deck and Xbox controllers use other layouts. See THIRD-PARTY.md for components and upstream references.
 
-The left overlapping-squares button shows Back/View and the right three lines show Start/Menu. The 16 trigger poses are rendered from a pivoting concave mesh. L1/R1 are the front bumpers. The controller proportions are reference-based and the triggers are deliberately tipped toward the viewer for readability.
-
+The left overlapping-squares button shows Back/View and the right three lines show Start/Menu. The 16 trigger poses are rendered from the supplied trigger surfaces. L1/R1 are the front bumpers. The controller proportions are derived from the STEP model and the triggers are deliberately tipped toward the viewer for readability.
