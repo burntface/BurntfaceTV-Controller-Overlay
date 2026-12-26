@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.spec
+*.blend1
+.venv/
+build/

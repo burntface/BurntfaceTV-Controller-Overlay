@@ -1,4 +1,3 @@
 ## CAD artwork | Noncommercial use only
 
 Steam Controller and Steam Controller Puck exterior models © Valve Corporation, [Steam Hardware, revision e10919b4](https://gitlab.steamos.cloud/SteamHardware/SteamController), SC_solid_stp_20260429.stp and SC_puck_solid_stp_20260429.stp. Adapted by BurntFaceTV through tessellation, surface separation, lighting, materials and animated projections. The CAD-derived visuals including their preview are shared under the same [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-nc-sa/4.0/). Retain attribution, indicate changes and share adaptations under the same license. No endorsement by Valve. No warranties. Trademarks remain with their owners. This notice applies to CAD artwork only. See THIRD-PARTY.md for software components.
-
